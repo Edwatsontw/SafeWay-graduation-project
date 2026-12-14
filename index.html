@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeWay 智慧自行車尾燈</title>
+<meta name="description" content="SafeWay 是結合車後鏡頭、GPS 與影像辨識的智慧自行車尾燈，記錄花蓮道路坑洞與流浪犬的分布。國立東華大學學士畢業專題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@600&family=Noto+Serif+TC:wght@400&display=swap">
+<style>
+/* Hallmark · shape: Map / Diagram (draw dealt Letter; swapped, the material is a system and its measured results, not a personal note) · genre: editorial · theme: Almanac (deal 2/3, seed graduation-project-safeway-smart-03a3·0874123b·2026-12-06·r0) · job: read (a research project page opened from a poster QR code; none of the ten jobs fits, so it takes a paper project page's anatomy) · draw: bbc2b7
+ * hero: Ledge · nav: edge-aligned · footer: colophon block (draw dealt index columns; swapped, a one-page site has no sitemap) · imagery: the user's concept image in the hero slot, six model-output frames from the report · signature: the tail light's own catch, potholes and dogs boxed by the model with their confidence
+ * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · modes: light+dark · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, a results page wants many numbers; one ruled table on the sheet and one chart set large carry them, the rest stays in short prose */
+/* VOICE  occasion: a graduation project's companion page, opened from a poster QR code and read standing up on a phone
+   IDEA   the report's own printed sheet: ruled tables, mono figures, one magenta row where the finding sits
+   PICTURE the tail light concept photo as the Ledge field; then the system drawn as one route, and the model's real detections
+   COLOUR slate paper, blue-black ink, a pale sheet, one tail-light magenta under 5%; at night the same idea on near-black slate
+   TYPE   Noto Sans TC 600 heads, Noto Serif TC prose, IBM Plex Mono for every figure
+   LAYOUT laptop: photo across twelve columns, head at its base, actions right; phone: photo, head, actions, then one column */
+
+:root {
+  color-scheme: light dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-body: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px; --nav-h: 66px;
+  --z-sticky-nav: 300; --z-toast: 500;
+  --radius-pill: 2px; --rule-hair: 1px; --rule-bar: 2px; --tracking-display: -0.01em; --display-weight: 600;
+  --font-display: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Noto Serif TC", "Songti TC", "PMingLiU", ui-serif, Georgia, serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: #c4cbd2; --color-paper-2: #bbc2c8; --color-paper-3: #aeb5bb; --color-sheet: #e5eaef;
+  --color-ink: #060e15; --color-ink-2: #182027; --color-muted: #3b434b; --color-rule: #a1a9af; --color-rule-2: #2b343b;
+  --color-accent: #970d63; --color-accent-2: #76004b; --color-accent-ink: #f2f6f9; --color-focus: #9d0367; --color-mark: #f5d8e4;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --color-paper: #0a1015; --color-paper-2: #12181d; --color-paper-3: #1a2026; --color-sheet: #141a20;
+  --color-ink: #e7ecf0; --color-ink-2: #cfd5da; --color-muted: #9ea6ad; --color-rule: #2d3439; --color-rule-2: #a3acb3;
+  --color-accent: #ec7db5; --color-accent-2: #f89dc9; --color-accent-ink: #081018; --color-focus: #fb83bf; --color-mark: #381c2a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --color-paper: #0a1015; --color-paper-2: #12181d; --color-paper-3: #1a2026; --color-sheet: #141a20;
+    --color-ink: #e7ecf0; --color-ink-2: #cfd5da; --color-muted: #9ea6ad; --color-rule: #2d3439; --color-rule-2: #a3acb3;
+    --color-accent: #ec7db5; --color-accent-2: #f89dc9; --color-accent-ink: #081018; --color-focus: #fb83bf; --color-mark: #381c2a;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.75; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: var(--color-ink); text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--color-mark); color: var(--color-ink); }
+h1, h2, h3 { margin: 0; color: var(--color-ink); font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.15; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: min(var(--text-display), 12.5vw); line-height: 1.04; max-width: 20ch; }
+h2 { font-size: var(--text-section); max-width: 30ch; word-break: keep-all; }
+h3 { font-size: var(--text-title); line-height: 1.35; max-width: 40ch; }
+p, figcaption, dd, li { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.6; max-width: 52ch; }
+.num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+[data-slot] { position: relative; overflow: hidden; background: var(--color-paper-2); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; filter: saturate(0.65) contrast(0.97); }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; }
+.wordmark { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
+.nav__links { display: flex; gap: var(--space-lg); }
+.nav__links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+.nav__links a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+
+.hero__in { padding-block: var(--space-lg) var(--space-2xl); }
+.hero__fig { margin: 0; display: grid; gap: var(--space-xs); }
+.hero__photo { aspect-ratio: 4 / 3; }
+.hero__photo > img { object-position: 50% 34%; outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; }
+.hero__cap { font-size: var(--text-sm); color: var(--color-muted); }
+.hero__base { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); }
+.hero__text { display: grid; gap: var(--space-md); }
+.hero__text .lead { word-break: keep-all; overflow-wrap: anywhere; }
+.hero__acts { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 600 var(--text-md)/1 var(--font-display); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+
+.sec { padding-top: var(--section-gap); }
+.sec--s { padding-top: var(--section-gap-s); }
+.sec--l { padding-top: var(--section-gap-l); }
+.head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.head--rule { padding-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.head--hair { padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
+
+.about { display: grid; gap: var(--space-2xl) var(--gap-columns); }
+.about__text { display: grid; gap: var(--space-lg); align-content: start; }
+.poll { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-lg); align-items: start; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.poll__fig { font: 500 var(--text-display-s)/1 var(--font-outlier); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; color: var(--color-ink); }
+.poll__fig span { font-size: var(--text-xl); letter-spacing: 0; color: var(--color-muted); }
+.sheet { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-lg) var(--space-xl) var(--space-xl); }
+.sheet__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2xs) var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.sheet__head h3 { color: var(--color-ink); }
+.sheet__foot { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); max-width: 72ch; }
+.cover__title { margin-top: var(--space-lg); font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.45; color: var(--color-ink); }
+.cover__en { margin-top: var(--space-sm); font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
+.cover__dl { margin: var(--space-lg) 0 0; }
+.cover__dl div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.cover__dl dt { font-size: var(--text-sm); color: var(--color-muted); }
+.cover__dl dd { margin: 0; color: var(--color-ink); word-break: keep-all; overflow-wrap: anywhere; }
+
+.route { display: grid; }
+.stop { position: relative; display: grid; align-content: start; gap: var(--space-xs); padding: 0 0 var(--space-xl) var(--space-xl); }
+.stop::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--color-ink); }
+.stop:last-child::before { bottom: auto; height: 16px; }
+.stop__mark { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--color-ink); }
+.stop:last-child .stop__mark { background: var(--color-accent); }
+.stop h3 { line-height: 1; }
+.stop__kit, .stop__also { font-size: var(--text-sm); color: var(--color-muted); }
+.stop__out { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink); }
+.proof { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-lg); align-items: baseline; margin-top: var(--space-xl); padding: var(--space-lg) var(--space-xl); background: var(--color-paper-2); }
+.proof__fig { font: 500 var(--text-3xl)/1 var(--font-outlier); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--color-ink); }
+
+.model { display: grid; gap: var(--space-xl) var(--gap-columns); }
+.model__head { display: grid; gap: var(--space-md); align-content: start; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); align-content: start; }
+.stat { padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.stat b { display: block; font: 500 var(--text-3xl)/1.1 var(--font-outlier); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--color-ink); }
+.stat span { font-size: var(--text-sm); color: var(--color-muted); }
+.stats__note { grid-column: 1 / -1; padding-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); align-content: start; }
+.tile { margin: 0; }
+.tile img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--color-paper-2); outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; }
+.tile figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+.tiles__cap { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--color-muted); }
+
+.rt { width: 100%; border-collapse: collapse; }
+.rt th, .rt td { padding: var(--space-md) var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); text-align: left; vertical-align: baseline; }
+.rt thead th { padding-block: var(--space-sm); border-top: 0; border-bottom: var(--rule-bar) solid var(--color-rule-2); font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+.rt tbody tr:first-child > * { border-top: 0; }
+.rt tbody th { font-weight: 400; color: var(--color-ink); }
+.rt th small { display: block; margin-top: var(--space-3xs); font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+.rt .num { text-align: right; }
+.rt td.num { font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+.rt td.was { color: var(--color-muted); }
+.rt td.now { font-weight: 500; color: var(--color-ink); }
+.rt tr.is-key { background: var(--color-mark); }
+.rt tr.is-key td.now { color: var(--color-accent); }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--text-sm); color: var(--color-ink); }
+.legend span { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.legend i { width: 18px; height: 3px; background: var(--color-muted); }
+.legend i.main { background: var(--color-accent); }
+.chart { margin: 0; }
+.chart__plot { position: relative; height: clamp(260px, 30vw, 420px); margin: var(--space-xl) var(--space-md) var(--space-xl) var(--space-xl); }
+.chart__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart__svg .g { stroke: var(--color-rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart__svg .g0 { stroke: var(--color-rule-2); }
+.chart__svg .s0 { fill: none; stroke: var(--color-muted); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.chart__svg .s1 { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pt { position: absolute; width: 8px; height: 8px; transform: translate(-50%, -50%); background: var(--color-muted); }
+.pt.main { width: 10px; height: 10px; background: var(--color-accent); }
+.v { position: absolute; transform: translate(-50%, calc(-100% - 10px)); font: 500 var(--text-sm)/1 var(--font-outlier); font-variant-numeric: tabular-nums; color: var(--color-ink); white-space: nowrap; }
+.v.below { transform: translate(-50%, 10px); color: var(--color-muted); }
+.v.end { transform: translate(-85%, calc(-100% - 10px)); }
+.v.below.end { transform: translate(-85%, 10px); }
+.ty { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); font: 400 var(--text-xs)/1 var(--font-outlier); font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.tx { position: absolute; top: calc(100% + 10px); transform: translateX(-50%); font: 400 var(--text-xs)/1 var(--font-outlier); font-variant-numeric: tabular-nums; color: var(--color-muted); white-space: nowrap; }
+.chart figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+.chart__x { text-align: right; font-size: var(--text-sm); color: var(--color-muted); }
+.why2 { display: grid; gap: var(--space-xl) var(--gap-columns); margin-top: var(--space-2xl); }
+.why2 > div { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+
+.hw-grid { display: grid; gap: var(--space-2xl) var(--gap-columns); }
+.hw { width: 100%; border-collapse: collapse; }
+.hw th, .hw td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); text-align: left; vertical-align: baseline; }
+.hw thead th { border-top: 0; border-bottom: var(--rule-bar) solid var(--color-rule-2); font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+.hw tbody tr:first-child > * { border-top: 0; }
+.hw tbody th { font-weight: 400; color: var(--color-ink); white-space: nowrap; }
+.hw td:nth-child(2) { color: var(--color-ink); }
+.hw-aside { display: grid; gap: var(--space-xl); align-content: start; }
+.hw-aside > div { display: grid; gap: var(--space-sm); }
+
+.lists { display: grid; gap: var(--space-2xl) var(--gap-columns); }
+.lists h3 { padding-bottom: var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+.rows li { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+
+.foot { margin-top: var(--section-gap-l); padding-block: var(--space-3xl) var(--space-2xl); background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-ink); }
+.foot__in { display: grid; gap: var(--space-lg) var(--gap-columns); }
+.foot .wordmark { font-size: var(--text-2xl); }
+.foot__body { display: grid; gap: var(--space-md); max-width: 62ch; }
+.foot__note { font-size: var(--text-sm); color: var(--color-muted); }
+
+.dgfig { margin: 0; }
+.dg { display: block; width: 100%; height: auto; color: var(--color-ink-2); }
+.dg--wide { display: none; }
+.dg--tall { max-width: 26rem; }
+.dg .bx { fill: var(--color-sheet); stroke: var(--color-rule-2); stroke-width: 1; }
+.dg .bx--key { stroke: var(--color-accent); stroke-width: 2; }
+.dg .t { font-family: var(--font-display); font-weight: 600; font-size: 17px; fill: var(--color-ink); }
+.dg .l { font-family: var(--font-body); font-size: 14px; fill: var(--color-ink-2); }
+.dg .m { font-family: var(--font-body); font-size: 13px; fill: var(--color-muted); }
+.dg .ar { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.dg .ah { fill: currentColor; }
+.dgfig figcaption { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); max-width: 72ch; }
+.ticks { display: grid; gap: var(--space-2xs); }
+.ticks li { position: relative; padding-left: var(--space-lg); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 10px; height: 2px; background: var(--color-ink-2); }
+.xm-sheet { margin-top: var(--space-2xl); }
+.xm { width: 100%; border-collapse: collapse; }
+.xm th, .xm td { padding: var(--space-sm) var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); text-align: left; vertical-align: middle; }
+.xm thead th { border-top: 0; border-bottom: var(--rule-bar) solid var(--color-rule-2); font-weight: 400; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); vertical-align: bottom; }
+.xm tbody tr:first-child > * { border-top: 0; }
+.xm tbody th { font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-ink); white-space: nowrap; }
+.xm td { color: var(--color-ink); }
+.xm td small { display: block; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+.xm .mk { width: 5em; text-align: center; }
+.sq { display: inline-block; width: 14px; height: 14px; vertical-align: middle; background: var(--color-ink); }
+.ld { width: 100%; border-collapse: collapse; }
+.ld th, .ld td { padding: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); text-align: left; vertical-align: middle; }
+.ld thead th { border-top: 0; border-bottom: var(--rule-bar) solid var(--color-rule-2); font-weight: 400; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); white-space: nowrap; vertical-align: bottom; }
+.ld thead .grp { text-align: center; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.ld tbody tr:first-child > * { border-top: 0; }
+.ld tbody th { font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-md); font-variant-numeric: tabular-nums; color: var(--color-ink); white-space: nowrap; }
+.ld .step { color: var(--color-ink); }
+.ld .step small { display: block; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+.ld .num { text-align: right; }
+.ld td.num { font-size: var(--text-md); font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
+.ld .f { width: 26%; }
+.fbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; }
+.track { display: block; height: 10px; background: linear-gradient(var(--color-rule), var(--color-rule)) left bottom / 100% 1px no-repeat; }
+.bar { display: block; height: 100%; width: calc(var(--v) * 100%); background: var(--color-ink-2); }
+.fbar .num { font-size: var(--text-lg); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.mini { display: block; height: 3px; margin-top: var(--space-2xs); background: linear-gradient(var(--color-muted), var(--color-muted)) left / calc(var(--v) * 100%) 100% no-repeat, var(--color-rule); }
+.ld tr.is-key { background: var(--color-mark); }
+.ld tr.is-key .bar { background: var(--color-accent); }
+.ld tr.is-key .mini { background: linear-gradient(var(--color-accent), var(--color-accent)) left / calc(var(--v) * 100%) 100% no-repeat, var(--color-rule); }
+.ld tr.is-key .fbar .num, .ld tr.is-key td.rc { color: var(--color-accent); }
+.why3 { display: grid; gap: var(--space-xl) var(--gap-columns); margin-top: var(--space-2xl); }
+.why3 > div { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.dogs-sheet { margin-top: var(--space-xl); }
+.db-key { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink); }
+.db-key span { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.db-key i { width: 12px; height: 12px; background: var(--color-muted); }
+.db-key i.now { background: var(--color-accent); }
+.db { list-style: none; margin: var(--space-sm) 0 0; padding: 0; }
+.db li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--space-xs) var(--space-lg); align-items: center; padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.db li:first-child { border-top: 0; }
+.db__label { color: var(--color-ink); line-height: 1.5; }
+.db__label small { display: block; margin-top: var(--space-3xs); font-size: var(--text-sm); color: var(--color-muted); }
+.db__track { position: relative; height: 40px; margin: 0 6.5rem 0 4.5rem; }
+.db__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--color-rule); }
+.db__seg { position: absolute; top: calc(50% - 2px); height: 4px; left: calc(var(--b) * 1%); width: calc((var(--a) - var(--b)) * 1%); background: var(--color-mark); }
+.db__dot { position: absolute; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); background: var(--color-muted); left: calc(var(--b) * 1%); }
+.db__dot.now { width: 14px; height: 14px; background: var(--color-accent); left: calc(var(--a) * 1%); }
+.db__v { position: absolute; top: 50%; transform: translateY(-50%); font: 400 var(--text-md)/1 var(--font-outlier); font-variant-numeric: tabular-nums; color: var(--color-muted); white-space: nowrap; right: calc(100% - var(--b) * 1% + 14px); }
+.db__v.now { right: auto; left: calc(var(--a) * 1% + 16px); font-size: var(--text-xl); font-weight: 500; color: var(--color-ink); }
+.db li.is-key .db__v.now { color: var(--color-accent); }
+.chart--in .chart__plot { margin-inline: var(--space-xl) var(--space-2xl); }
+.chart__svg .s2 { fill: none; stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 6 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.chart__svg .s3 { fill: none; stroke: var(--color-ink-2); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pt.ink { width: 9px; height: 9px; background: var(--color-ink-2); }
+.legend i.dash { background: repeating-linear-gradient(90deg, var(--color-muted) 0 6px, transparent 6px 11px); }
+.legend i.ink { background: var(--color-ink-2); }
+.v.ink { color: var(--color-ink-2); }
+.v.key { color: var(--color-accent); }
+.v.right { transform: translate(12px, -50%); }
+.v.left { transform: translate(calc(-100% - 12px), -50%); }
+.fw-chart { margin-bottom: var(--space-2xl); }
+.data { margin-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.data summary { display: flex; align-items: center; min-height: 48px; font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); color: var(--color-ink); cursor: pointer; }
+.data summary:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+.data summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.fw-grid { display: grid; gap: var(--space-2xl) var(--gap-columns); }
+.fw-aside { display: grid; gap: var(--space-xl); align-content: start; }
+.fw-aside > div { display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+
+@media (min-width: 40rem) {
+  .hero__photo { aspect-ratio: 16 / 9; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 60rem) {
+  .hero__in { min-height: calc(100svh - var(--nav-h)); display: grid; grid-template-rows: minmax(280px, 1fr) auto; padding-block: var(--space-lg) var(--space-xl); }
+  .hero__fig { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+  .hero__photo { aspect-ratio: auto; }
+  .hero__base { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; margin-top: var(--space-lg); }
+  .hero__text { grid-column: 1 / span 8; }
+  .hero__acts { grid-column: 9 / span 4; justify-content: flex-end; }
+  .about { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+  .about__text { grid-column: 1 / span 6; }
+  .cover { grid-column: 8 / span 5; }
+  .head--split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; }
+  .head--split h2 { grid-column: 1 / span 7; }
+  .head--split .lead { grid-column: 8 / span 5; }
+  .route { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  .stop { padding: var(--space-2xl) 0 0; }
+  .stop::before { left: 0; right: calc(-1 * var(--gap-columns)); top: 7px; bottom: auto; width: auto; height: 2px; }
+  .stop:last-child::before { right: auto; width: 16px; }
+  .stop__out { position: absolute; top: -2px; left: var(--space-lg); margin: 0; padding-inline: var(--space-xs); background: var(--color-paper); line-height: 20px; white-space: nowrap; }
+  .model { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .model__head { grid-column: 1 / span 4; grid-row: 1; }
+  .stats { grid-column: 1 / span 4; grid-row: 2; }
+  .tiles { grid-column: 6 / span 7; grid-row: 1 / span 2; }
+  .why2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hw-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .hw-wrap { grid-column: 1 / span 7; }
+  .hw-aside { grid-column: 9 / span 4; }
+  .why3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fw-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .fw-sheet { grid-column: 1 / span 8; }
+  .fw-aside { grid-column: 9 / span 4; }
+  .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot__in { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .foot .wordmark { grid-column: 1 / span 4; }
+  .foot__body { grid-column: 5 / span 8; }
+}
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .stop__out { justify-self: start; padding: var(--space-2xs) var(--space-xs); background: var(--color-paper-2); }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 64px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .nav__links { gap: var(--space-md); }
+  .nav__links a { font-size: var(--text-md); }
+  .sheet { padding: var(--space-md) var(--space-md) var(--space-lg); }
+  .proof { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); padding: var(--space-md); }
+  .rt th, .rt td { padding: var(--space-sm) var(--space-2xs); }
+  .rt td.num { font-size: var(--text-lg); }
+  .ld thead { display: none; }
+  .ld tbody tr { display: grid; grid-template-columns: 2.75em repeat(3, minmax(0, 1fr)); column-gap: var(--space-sm); row-gap: var(--space-xs); padding: var(--space-sm) var(--space-2xs); border-top: var(--rule-hair) solid var(--color-rule); }
+  .ld--fw tbody tr { grid-template-columns: 2.75em repeat(4, minmax(0, 1fr)); }
+  .ld tbody tr:first-child { border-top: 0; }
+  .ld th, .ld td { padding: 0; border: 0; }
+  .ld tbody th { grid-column: 1; grid-row: 1 / span 3; font-size: var(--text-sm); }
+  .ld--fw tbody th { grid-row: 1 / span 2; }
+  .ld .step { grid-column: 2 / -1; grid-row: 1; }
+  .ld .f { grid-column: 2 / -1; grid-row: 2; width: auto; }
+  .ld td.num { grid-row: 3; text-align: left; font-size: var(--text-sm); }
+  .ld--fw td.num { grid-row: 2; }
+  .ld td[data-label]::before { content: attr(data-label); display: block; font-family: var(--font-body); font-size: var(--text-xs); line-height: 1.4; color: var(--color-muted); }
+  .xm th, .xm td { padding-inline: var(--space-2xs); }
+  .xm .mk { width: 2.4em; padding-inline: var(--space-3xs); }
+  .ld--fw .mini { display: none; }
+  .db li { grid-template-columns: minmax(0, 1fr); }
+  .db__track { margin: 0 5.5rem 0 3.5rem; }
+  .db__v { font-size: var(--text-sm); }
+  .db__v.now { font-size: var(--text-lg); }
+  .chart--in .chart__plot { margin-inline: var(--space-xl) var(--space-xl); }
+  .fw-chart .tx { font-size: 0.6875rem; }
+  .hw thead { display: none; }
+  .hw tr { display: grid; padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+  .hw tbody tr:first-child { border-top: 0; }
+  .hw th, .hw td { padding: 0; border: 0; }
+  .hw tbody th { font-family: var(--font-display); font-weight: 600; }
+  .hw td:last-child { font-size: var(--text-sm); color: var(--color-muted); }
+}
+@media (max-width: 24rem) { .nav__in { gap: var(--space-sm); } .nav__links { gap: var(--space-sm); } .nav__links a { font-size: var(--text-sm); } }
+@media (min-width: 72rem) { .dg--wide { display: block; } .dg--tall { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<nav class="nav" aria-label="頁面導覽">
+  <div class="container nav__in">
+    <a class="wordmark" href="#top" aria-label="SafeWay，回到頁首">SafeWay</a>
+    <ul class="nav__links">
+      <li><a href="#system">系統</a></li>
+      <li><a href="#model">辨識</a></li>
+      <li><a href="#method">方法</a></li>
+      <li><a href="#results">成果</a></li>
+      <li><a href="#hardware">硬體</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container hero__in">
+    <figure class="hero__fig">
+      <div class="hero__photo" data-slot="hero" data-alt="SafeWay 實體原型裝在自行車座管上、鏡頭朝向車後的照片">
+        <img src="images/concept.jpg" width="1408" height="768" alt="自行車座墊下方的 SafeWay 尾燈：左右兩側紅燈，中間是朝向車後的鏡頭" fetchpriority="high">
+      </div>
+      <figcaption class="hero__cap">產品概念示意圖，以 AI 影像生成工具繪製，非實體照片。</figcaption>
+    </figure>
+    <div class="hero__base">
+      <div class="hero__text">
+        <h1>SafeWay<br>智慧自行車尾燈</h1>
+        <p class="lead">尾燈裝上車後鏡頭與 GPS，騎乘時<wbr>順手記下<wbr>坑洞與流浪犬出沒的位置。</p>
+      </div>
+      <div class="hero__acts">
+        <a class="btn btn--primary" href="#system">看系統怎麼運作</a>
+        <a class="btn" href="#results">看研究成果</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="sec sec--s" id="about" aria-labelledby="about-h">
+  <div class="container about">
+    <div class="about__text">
+      <h2 id="about-h">坑洞與流浪犬，缺一張地圖</h2>
+      <p>花蓮的省道與縣道多穿越山谷與聚落，夜間照明不足，坑洞不易即時修補，流浪犬也常突然竄出。這些位置目前靠人工巡查或民眾通報，沒有系統性的空間資料，養護與動物管理單位難以排定處理順序。</p>
+      <div class="poll">
+        <p class="poll__fig num">13<span>/20</span></p>
+        <p>競賽階段的市調中，20 位受訪者有 13 位把「行車紀錄器與視覺辨識」列為最優先，10 位把「基礎照明」排在最後。SafeWay 因此把重心從照明轉向感測，讓尾燈同時是一個會移動的道路感測點。</p>
+      </div>
+    </div>
+    <article class="sheet cover" aria-label="專題報告封面資訊">
+      <div class="sheet__head"><span>學士畢業專題報告</span><time datetime="2026-11">中華民國 115 年 11 月</time></div>
+      <p class="cover__title">結合影像辨識與 GPS 之智慧自行車尾燈系統：花蓮道路坑洞與流浪狗分布分析</p>
+      <p class="cover__en" lang="en">A Smart Bicycle Tail Light System Integrating Image Recognition and GPS: Mapping Potholes and Stray Dogs in Hualien</p>
+      <dl class="cover__dl">
+        <div><dt>研究生</dt><dd>劉立詳</dd></div>
+        <div><dt>指導教授</dt><dd>張蘭石 教授</dd></div>
+        <div><dt>學程</dt><dd>國立東華大學洄瀾學院<br>縱谷跨域書院<wbr>學士學位學程</dd></div>
+        <div><dt>關鍵詞</dt><dd>ESP32-S3、YOLO11、GPS、空間分群、道路坑洞、模擬實驗</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="system" aria-labelledby="system-h">
+  <div class="container">
+    <div class="head head--rule head--split">
+      <h2 id="system-h">車機拍，站點傳，伺服器算</h2>
+      <p class="lead">騎乘中不做辨識、也不需要行動網路；回到歸還站點才批次上傳，辨識交給有 GPU 的伺服器。</p>
+    </div>
+    <ol class="route" aria-label="SafeWay 資料由車機到地圖的路線">
+      <li class="stop">
+        <span class="stop__mark" aria-hidden="true"></span>
+        <h3>車機</h3>
+        <p class="stop__kit">主控板與鏡頭，裝在座墊下方的座管</p>
+        <p>車後鏡頭每前進 2 公尺存一張影像，log.csv 記下每張的時間、座標、速度與航向。</p>
+        <p class="stop__also">IMU 以 100 Hz 判斷急煞與碰撞並閃警示燈；車身倒地時以 BLE 廣播座標，5 分鐘未扶正升級為緊急事故。</p>
+        <p><a href="#hardware">看硬體與韌體</a></p>
+        <p class="stop__out">影像＋log.csv，先存 SD 卡</p>
+      </li>
+      <li class="stop">
+        <span class="stop__mark" aria-hidden="true"></span>
+        <h3>歸還站點</h3>
+        <p class="stop__kit">站點 WiFi</p>
+        <p>車機偵測到站點 WiFi，把整趟影像與 log.csv 批次上傳，上傳成功就從 SD 卡刪除。</p>
+        <p class="stop__also">原型階段以筆電扮演站點。</p>
+        <p class="stop__out">到站連 WiFi，批次上傳</p>
+      </li>
+      <li class="stop">
+        <span class="stop__mark" aria-hidden="true"></span>
+        <h3>伺服器</h3>
+        <p class="stop__kit">FastAPI＋SQLite，GPU 推論服務</p>
+        <p>YOLO11n 以信心門檻 0.25 推論，每個偵測框都帶入該張影像的座標與時間。</p>
+        <p><a href="#model">看辨識結果</a></p>
+        <p class="stop__out">偵測框＋座標</p>
+      </li>
+      <li class="stop">
+        <span class="stop__mark" aria-hidden="true"></span>
+        <h3>地圖</h3>
+        <p class="stop__kit">坑洞分布圖、流浪犬熱點圖</p>
+        <p>坑洞：沿航向回推車後距離、DBSCAN 分群，再以命中率與平均信心值過濾。流浪犬：以經過次數標準化，用二項檢定判定熱點。</p>
+        <p><a href="#results">看地圖成果</a></p>
+      </li>
+    </ol>
+    <div class="proof">
+      <p class="proof__fig num">16%</p>
+      <p>的時間收不到新畫面。115 年 10 月 2 日展場實測，手機即時接收車機串流 15 分 26 秒，超過 2 秒沒有新影格的中斷共 34 次，最長 52 秒。訊號擁擠時即時傳輸會漏掉大量畫面，所以 SafeWay 先存 SD 卡，回站再傳。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="model" aria-labelledby="model-h">
+  <div class="container model">
+    <div class="model__head">
+      <h2 id="model-h">模型看到的<wbr>坑洞與狗</h2>
+      <p class="lead">部署版 YOLO11n 以公開資料集訓練 5 類目標。六張範例是驗證集影像的實際輸出，信心門檻 0.25。</p>
+    </div>
+    <div class="stats">
+      <p class="stat"><b>0.81</b><span>坑洞召回率</span></p>
+      <p class="stat"><b>0.74</b><span>狗召回率</span></p>
+      <p class="stat"><b>0.676</b><span>整體 mAP50，5 類</span></p>
+      <p class="stat"><b>21,757</b><span>張訓練影像</span></p>
+      <p class="stats__note">召回率是真實目標被找到的比例。機車、汽車、腳踏車三類較低（0.49～0.60），拉低了整體 mAP50。</p>
+    </div>
+    <div class="tiles" role="group" aria-label="驗證集影像的辨識範例">
+      <figure class="tile"><img src="images/det-1.jpg" width="652" height="652" loading="lazy" alt="柏油路面上的坑洞，模型框出並標示 pothole 0.84"><figcaption>坑洞，信心值 0.84</figcaption></figure>
+      <figure class="tile"><img src="images/det-2.jpg" width="652" height="652" loading="lazy" alt="龜裂路面上的三處坑洞，信心值 0.87、0.76 與 0.65"><figcaption>三處坑洞同時框出</figcaption></figure>
+      <figure class="tile"><img src="images/det-3.jpg" width="652" height="652" loading="lazy" alt="路緣旁的兩處坑洞，信心值 0.70 與 0.77"><figcaption>路緣旁的兩處坑洞</figcaption></figure>
+      <figure class="tile"><img src="images/det-4.jpg" width="652" height="652" loading="lazy" alt="站在汽車旁的狗，模型標示 dog 0.86"><figcaption>狗，信心值 0.86</figcaption></figure>
+      <figure class="tile"><img src="images/det-5.jpg" width="652" height="652" loading="lazy" alt="草地上的兩隻狗，信心值 0.49 與 0.43"><figcaption>兩隻狗，信心值較低</figcaption></figure>
+      <figure class="tile"><img src="images/det-6.jpg" width="652" height="652" loading="lazy" alt="監視器視角下遠處的一隻狗沒有被偵測到，黃色虛線框是人工標註的位置"><figcaption>漏偵測：遠處的小型目標</figcaption></figure>
+      <p class="tiles__cap">影像取自公開資料集的驗證集，不是本裝置在花蓮實拍；黃色虛線框為漏偵測目標的標註位置。夜間、雨天與車身震動下的表現仍待實拍驗證。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--l" id="method" aria-labelledby="method-h">
+  <div class="container">
+    <div class="head head--rule head--split">
+      <h2 id="method-h">先在電腦上模擬，再上路</h2>
+      <p class="lead">大規模實地騎乘資料還沒蒐集，地圖分析與韌體參數改用兩階段模擬決定；模擬時直接執行部署的程式碼。</p>
+    </div>
+    <figure class="dgfig">
+      <svg class="dg dg--wide" viewBox="0 0 1152 328" role="img" aria-label="模擬實驗的架構：模擬世界產生含誤差的感測資料，輸入與車機、伺服器同一份的程式，輸出評分；參數只用調參資料搜尋後回寫程式，評分只用測試資料。">
+        <rect class="bx" x="1" y="8" width="215" height="146"/>
+        <text class="t" x="17" y="42">模擬世界</text>
+        <text class="l" x="17" y="70">花蓮市區 2 × 2 km 路網</text>
+        <text class="l" x="17" y="93">40 個坑洞、6 個狗熱點</text>
+        <text class="l" x="17" y="116">急煞、碰撞等 18 種情境</text>
+        <text class="m" x="17" y="139">調參與測試用不同亂數種子</text>
+        <rect class="bx" x="312" y="8" width="216" height="146"/>
+        <text class="t" x="328" y="42">感測資料</text>
+        <text class="l" x="328" y="70">偵測框與信心值</text>
+        <text class="l" x="328" y="93">含誤差的 GPS 軌跡</text>
+        <text class="l" x="328" y="116">IMU 加速度波形</text>
+        <rect class="bx bx--key" x="624" y="8" width="216" height="146"/>
+        <text class="t" x="640" y="42">部署的程式</text>
+        <text class="l" x="640" y="70">韌體 C++，以 g++ 編譯</text>
+        <text class="l" x="640" y="93">伺服器 map_analysis.py</text>
+        <text class="m" x="640" y="116">與車機、伺服器同一份原始碼</text>
+        <rect class="bx" x="936" y="8" width="215" height="146"/>
+        <text class="t" x="952" y="42">評分</text>
+        <text class="l" x="952" y="70">Precision、Recall、F1</text>
+        <text class="l" x="952" y="93">召回率、誤判率</text>
+        <text class="l" x="952" y="116">bootstrap 95% 信賴區間</text>
+        <rect class="bx" x="624" y="236" width="216" height="84"/>
+        <text class="t" x="640" y="268">參數搜尋</text>
+        <text class="l" x="640" y="296">只看調參資料，加物理限制</text>
+        <line class="ar" x1="220" y1="81" x2="298" y2="81"/><polygon class="ah" points="306,81 296,75.5 296,86.5"/>
+        <text class="m" x="264" y="70" text-anchor="middle">產生</text>
+        <line class="ar" x1="532" y1="81" x2="610" y2="81"/><polygon class="ah" points="618,81 608,75.5 608,86.5"/>
+        <text class="m" x="576" y="70" text-anchor="middle">輸入</text>
+        <line class="ar" x1="844" y1="81" x2="922" y2="81"/><polygon class="ah" points="930,81 920,75.5 920,86.5"/>
+        <text class="m" x="888" y="70" text-anchor="middle">輸出</text>
+        <text class="m" x="888" y="103" text-anchor="middle">只用測試資料</text>
+        <line class="ar" x1="690" y1="158" x2="690" y2="226"/><polygon class="ah" points="690,234 684.5,224 695.5,224"/>
+        <text class="m" x="680" y="200" text-anchor="end">調參結果</text>
+        <line class="ar" x1="774" y1="232" x2="774" y2="166"/><polygon class="ah" points="774,158 768.5,168 779.5,168"/>
+        <text class="m" x="784" y="200">設定參數</text>
+      </svg>
+      <svg class="dg dg--tall" viewBox="0 0 360 780" role="img" aria-label="模擬實驗的架構：模擬世界產生含誤差的感測資料，輸入與車機、伺服器同一份的程式，輸出評分；參數只用調參資料搜尋後回寫程式，評分只用測試資料。">
+        <rect class="bx" x="1" y="1" width="358" height="146"/>
+        <text class="t" x="17" y="35">模擬世界</text>
+        <text class="l" x="17" y="63">花蓮市區 2 × 2 km 路網</text>
+        <text class="l" x="17" y="86">40 個坑洞、6 個狗熱點</text>
+        <text class="l" x="17" y="109">急煞、碰撞等 18 種情境</text>
+        <text class="m" x="17" y="132">調參與測試用不同亂數種子</text>
+        <line class="ar" x1="40" y1="151" x2="40" y2="181"/><polygon class="ah" points="40,189 34.5,179 45.5,179"/>
+        <text class="m" x="54" y="175">產生</text>
+        <rect class="bx" x="1" y="193" width="358" height="123"/>
+        <text class="t" x="17" y="227">感測資料</text>
+        <text class="l" x="17" y="255">偵測框與信心值</text>
+        <text class="l" x="17" y="278">含誤差的 GPS 軌跡</text>
+        <text class="l" x="17" y="301">IMU 加速度波形</text>
+        <line class="ar" x1="40" y1="320" x2="40" y2="350"/><polygon class="ah" points="40,358 34.5,348 45.5,348"/>
+        <text class="m" x="54" y="344">輸入</text>
+        <rect class="bx bx--key" x="1" y="362" width="358" height="123"/>
+        <text class="t" x="17" y="396">部署的程式</text>
+        <text class="l" x="17" y="424">韌體 C++，以 g++ 編譯</text>
+        <text class="l" x="17" y="447">伺服器 map_analysis.py</text>
+        <text class="m" x="17" y="470">與車機、伺服器同一份原始碼</text>
+        <line class="ar" x1="220" y1="489" x2="220" y2="517"/><polygon class="ah" points="220,525 214.5,515 225.5,515"/>
+        <text class="m" x="212" y="511" text-anchor="end">調參結果</text>
+        <line class="ar" x1="296" y1="525" x2="296" y2="497"/><polygon class="ah" points="296,489 290.5,499 301.5,499"/>
+        <text class="m" x="303" y="511">設定參數</text>
+        <rect class="bx" x="180" y="529" width="179" height="92"/>
+        <text class="t" x="196" y="561">參數搜尋</text>
+        <text class="l" x="196" y="587">只看調參資料</text>
+        <text class="l" x="196" y="609">加物理限制</text>
+        <line class="ar" x1="40" y1="489" x2="40" y2="643"/><polygon class="ah" points="40,651 34.5,641 45.5,641"/>
+        <text class="m" x="54" y="560">輸出</text>
+        <text class="m" x="54" y="582">只用測試資料</text>
+        <rect class="bx" x="1" y="655" width="358" height="123"/>
+        <text class="t" x="17" y="689">評分</text>
+        <text class="l" x="17" y="717">Precision、Recall、F1</text>
+        <text class="l" x="17" y="740">召回率、誤判率</text>
+        <text class="l" x="17" y="763">bootstrap 95% 信賴區間</text>
+      </svg>
+      <figcaption>模擬實驗的架構。參數只用調參資料搜尋，成績只用另一組亂數種子產生的測試資料計算：坑洞地圖調參用 8 個世界、測試用 12 個世界；急煞與碰撞每種情境調參 150 段、測試 300 段。</figcaption>
+    </figure>
+    <div class="why2">
+      <div>
+        <h3>第一階段：理想化模擬</h3>
+        <p>感測器與模型的行為較單純，用來快速找出設計問題，數值僅供參考。找到四個問題：</p>
+        <ul class="ticks">
+          <li>車後鏡頭讓標記落在坑洞前方</li>
+          <li>只看偵測次數，誤判會越騎越多</li>
+          <li>存檔頻率不足，騎過坑洞常沒拍到</li>
+          <li>急煞與碰撞門檻在物理上幾乎不會觸發</li>
+        </ul>
+      </div>
+      <div>
+        <h3>第二階段：真實化模擬</h3>
+        <p>加入坑洞大小不一、路邊車輛遮蔽、三成夜騎、人孔蓋等持續性誤判物、GPS 斷訊，以及 IMU 偏差與安裝誤差；報告的結論以這一階段為準。</p>
+        <ul class="ticks">
+          <li>每一版只加一項修改，和上一版比較</li>
+          <li>只在不參與調參的測試資料上計分</li>
+          <li>bootstrap 重抽樣 1,000～2,000 次，估 95% 信賴區間</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sheet xm-sheet">
+      <div class="sheet__head"><h3>七組實驗與所屬階段</h3><span>報告表 3-5</span></div>
+      <table class="xm">
+        <thead><tr><th scope="col">編號</th><th scope="col">實驗與評估指標</th><th scope="col" class="mk">實測</th><th scope="col" class="mk">第一階段</th><th scope="col" class="mk">第二階段</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">E1</th><td><a href="#model">影像辨識模型</a><small>Precision、Recall、mAP50、各類別召回率</small></td><td class="mk"><span class="sq" aria-hidden="true"></span><span class="visually-hidden">是</span></td><td class="mk"></td><td class="mk"></td></tr>
+          <tr><th scope="row">E2</th><td>車後鏡頭座標偏移<small>坑洞標記誤差</small></td><td class="mk"></td><td class="mk"><span class="sq" aria-hidden="true"></span><span class="visually-hidden">是</span></td><td class="mk"></td></tr>
+          <tr><th scope="row">E3</th><td>地圖過濾規則<small>Precision、Recall、F1</small></td><td class="mk"></td><td class="mk"><span class="sq" aria-hidden="true"></span><span class="visually-hidden">是</span></td><td class="mk"></td></tr>
+          <tr><th scope="row">E4</th><td><a href="#results">拍照存檔策略</a><small>騎過坑洞時被拍到並辨識出的機率、資料量</small></td><td class="mk"></td><td class="mk"><span class="sq" aria-hidden="true"></span><span class="visually-hidden">是</span></td><td class="mk"><span class="sq" aria-hidden="true"></span><span class="visually-hidden">是</span></td></tr>
+          <tr><th scope="row">M0～M6</th><td><a href="#pothole">坑洞地圖逐版優化</a><small>Precision、Recall、F1、標記誤差</small></td><td class="mk"></td><td class="mk"></td><td class="mk"><span class="sq" aria-hidden="true"></span><span class="visually-hidden">是</span></td></tr>
+          <tr><th scope="row">D0～D3</th><td><a href="#dogs">流浪犬熱點方法</a><small>Precision、Recall、F1</small></td><td class="mk"></td><td class="mk"></td><td class="mk"><span class="sq" aria-hidden="true"></span><span class="visually-hidden">是</span></td></tr>
+          <tr><th scope="row">V0～V9</th><td><a href="#firmware">急煞與碰撞偵測逐版優化</a><small>召回率、誤判率、判定延遲</small></td><td class="mk"></td><td class="mk"></td><td class="mk"><span class="sq" aria-hidden="true"></span><span class="visually-hidden">是</span></td></tr>
+        </tbody>
+      </table>
+      <p class="sheet__foot">只有 E1 是實測，其餘為模擬。兩階段的落差本身也是發現：第一階段調出的參數放進第二階段，碰撞召回只剩 71.2%。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="results" aria-labelledby="results-h">
+  <div class="container">
+    <div class="head head--split">
+      <h2 id="results-h">地圖準不準，看怎麼處理誤判</h2>
+      <p class="lead">模型不變，只改處理流程，坑洞地圖的 F1 就由 0.28 升到 0.90；韌體也依模擬結果逐版修正。</p>
+    </div>
+    <div class="sheet">
+      <div class="sheet__head"><h3>改良前後</h3><span>第二階段模擬，獨立測試資料</span></div>
+      <div class="db-key" aria-hidden="true"><span><i></i>原做法</span><span><i class="now"></i>改良後</span></div>
+      <ul class="db" aria-label="改良前後的模擬結果">
+        <li class="is-key"><p class="db__label">坑洞地圖 F1<small>60 趟騎乘，12 個測試世界</small></p><div class="db__track" style="--b: 28; --a: 90;"><i class="db__seg" aria-hidden="true"></i><i class="db__dot" aria-hidden="true"></i><i class="db__dot now" aria-hidden="true"></i><span class="db__v"><span class="visually-hidden">原做法 </span>0.28</span><span class="db__v now"><span class="visually-hidden">改良後 </span>0.90</span></div></li>
+        <li><p class="db__label">流浪犬熱點 F1<small>400 趟騎乘；原做法只看偵測趟數</small></p><div class="db__track" style="--b: 0; --a: 92;"><i class="db__seg" aria-hidden="true"></i><i class="db__dot" aria-hidden="true"></i><i class="db__dot now" aria-hidden="true"></i><span class="db__v"><span class="visually-hidden">原做法 </span>0.00</span><span class="db__v now"><span class="visually-hidden">改良後 </span>0.92</span></div></li>
+        <li><p class="db__label">騎過坑洞時被拍到並辨識出<small>時速 16 km；改為每前進 2 公尺存一張，資料量約為 4.7 倍</small></p><div class="db__track" style="--b: 46; --a: 99;"><i class="db__seg" aria-hidden="true"></i><i class="db__dot" aria-hidden="true"></i><i class="db__dot now" aria-hidden="true"></i><span class="db__v"><span class="visually-hidden">原做法 </span>46%</span><span class="db__v now"><span class="visually-hidden">改良後 </span>99%</span></div></li>
+        <li><p class="db__label">急煞偵測召回率<small>誤判率由 5.5% 降到 2.4%</small></p><div class="db__track" style="--b: 3.8; --a: 94.8;"><i class="db__seg" aria-hidden="true"></i><i class="db__dot" aria-hidden="true"></i><i class="db__dot now" aria-hidden="true"></i><span class="db__v"><span class="visually-hidden">原做法 </span>3.8%</span><span class="db__v now"><span class="visually-hidden">改良後 </span>94.8%</span></div></li>
+        <li><p class="db__label">碰撞偵測召回率<small>誤判率 1.1%；原韌體幾乎不觸發，誤判為 0%</small></p><div class="db__track" style="--b: 6.2; --a: 90.9;"><i class="db__seg" aria-hidden="true"></i><i class="db__dot" aria-hidden="true"></i><i class="db__dot now" aria-hidden="true"></i><span class="db__v"><span class="visually-hidden">原做法 </span>6.2%</span><span class="db__v now"><span class="visually-hidden">改良後 </span>90.9%</span></div></li>
+      </ul>
+      <p class="sheet__foot">F1 綜合精確率與召回率，1 為滿分。圖中全部是模擬結果：加入坑洞遮蔽、夜間、人孔蓋等持續性誤判物、GPS 斷訊與安裝誤差，每版只改一項，並在不參與調參的資料上評估。逐版過程見下方：<a href="#pothole">坑洞地圖</a>、<a href="#dogs">流浪犬熱點</a>、<a href="#firmware">急煞與碰撞</a>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--s" id="pothole" aria-labelledby="pothole-h">
+  <div class="container">
+    <div class="head head--hair head--split">
+      <h2 id="pothole-h">坑洞地圖：<wbr>一次只加一步</h2>
+      <p class="lead">同一個模型、同一批模擬騎乘，只改地圖處理流程；每一版只比上一版多一項處理。</p>
+    </div>
+    <div class="sheet">
+      <div class="sheet__head"><h3>坑洞地圖逐版結果</h3><span>12 個測試世界，各 60 趟，模擬</span></div>
+      <table class="ld ld--map">
+        <thead><tr><th scope="col">版本</th><th scope="col">這一版加入的處理</th><th scope="col" class="num">Precision</th><th scope="col" class="num">Recall</th><th scope="col" class="num">誤判物上圖</th><th scope="col">F1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">M0</th><td class="step">只做空間分群（DBSCAN）<small>每個世界約 21 處誤判物被標上地圖</small></td><td class="num" data-label="Precision">0.168</td><td class="num" data-label="Recall">0.933</td><td class="num" data-label="誤判物上圖">20.9</td><td class="f"><div class="fbar"><span class="track"><span class="bar" style="--v:0.284"></span></span><span class="num">0.284</span></div></td></tr>
+          <tr><th scope="row">M1</th><td class="step">＋至少 2 趟偵測<small>幾乎沒有幫助</small></td><td class="num" data-label="Precision">0.170</td><td class="num" data-label="Recall">0.913</td><td class="num" data-label="誤判物上圖">20.0</td><td class="f"><div class="fbar"><span class="track"><span class="bar" style="--v:0.287"></span></span><span class="num">0.287</span></div></td></tr>
+          <tr><th scope="row">M2</th><td class="step">＋命中率過濾（≥ 0.7）<small>門檻太嚴，被遮蔽、夜間沒拍到的坑洞也被濾掉</small></td><td class="num" data-label="Precision">0.843</td><td class="num" data-label="Recall">0.612</td><td class="num" data-label="誤判物上圖">2.3</td><td class="f"><div class="fbar"><span class="track"><span class="bar" style="--v:0.706"></span></span><span class="num">0.706</span></div></td></tr>
+          <tr><th scope="row">M3</th><td class="step">＋車後距離回推<small>標記誤差中位數由 1.97 m 降為 1.69 m</small></td><td class="num" data-label="Precision">0.831</td><td class="num" data-label="Recall">0.671</td><td class="num" data-label="誤判物上圖">3.1</td><td class="f"><div class="fbar"><span class="track"><span class="bar" style="--v:0.741"></span></span><span class="num">0.741</span></div></td></tr>
+          <tr><th scope="row">M4</th><td class="step">＋剔除定位過舊的影像<small>此模擬中影響很小，用來防長時間斷訊拉偏標記</small></td><td class="num" data-label="Precision">0.830</td><td class="num" data-label="Recall">0.669</td><td class="num" data-label="誤判物上圖">3.1</td><td class="f"><div class="fbar"><span class="track"><span class="bar" style="--v:0.739"></span></span><span class="num">0.739</span></div></td></tr>
+          <tr><th scope="row">M5</th><td class="step">＋平均信心值過濾（≥ 0.45）<small>擋下部分每次經過都被誤認的人孔蓋</small></td><td class="num" data-label="Precision">0.895</td><td class="num" data-label="Recall">0.669</td><td class="num" data-label="誤判物上圖">2.5</td><td class="f"><div class="fbar"><span class="track"><span class="bar" style="--v:0.764"></span></span><span class="num">0.764</span></div></td></tr>
+          <tr class="is-key"><th scope="row">M6</th><td class="step">重新調參<small>命中率放寬到 0.5、信心值 0.55；標記誤差略增為 1.90 m</small></td><td class="num" data-label="Precision">0.907</td><td class="num" data-label="Recall">0.902</td><td class="num" data-label="誤判物上圖">2.7</td><td class="f"><div class="fbar"><span class="track"><span class="bar" style="--v:0.904"></span></span><span class="num">0.904</span></div></td></tr>
+        </tbody>
+      </table>
+      <p class="sheet__foot">誤判物上圖：每個世界 30 處人孔蓋、補丁等持續性誤判物中，被標上地圖的平均數。M6 參數：DBSCAN 半徑 6 m、命中率 ≥ 0.5、平均信心值 ≥ 0.55、經過半徑 10 m、剔除定位超過 2 秒的影像。仍留下的 2～3 處誤判物，要靠在訓練資料加入困難負樣本解決。</p>
+    </div>
+    <div class="why3">
+      <div>
+        <h3>命中率過濾</h3>
+        <p>命中率＝偵測到的趟數 ÷ 實際經過的趟數。真坑洞多數時候經過都拍得到，隨機誤判分散各處，任何一處的命中率都低。</p>
+      </div>
+      <div>
+        <h3>車後距離回推</h3>
+        <p>鏡頭朝後，拍到坑洞時車已騎過數公尺。由偵測框下緣估出距離，沿 GPS 航向反方向回推；時速低於 3 公里時航向不可靠，不回推。</p>
+      </div>
+      <div>
+        <h3>平均信心值過濾</h3>
+        <p>人孔蓋、補丁可能每次經過都被誤認，命中率擋不住，改由群集的平均信心值把關；有了這一關，命中率門檻才能放寬。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--s" id="scale" aria-labelledby="scale-h">
+  <div class="container">
+    <div class="head head--hair">
+      <h2 id="scale-h">騎得越多，地圖越準</h2>
+      <p class="lead">只做空間分群時，隨機誤判會在常騎的路段累積成假坑洞；加上命中率與信心值過濾，資料越多反而越準。</p>
+    </div>
+    <figure class="chart">
+      <div class="legend"><span><i class="main" aria-hidden="true"></i>本研究流程（M6）</span><span><i aria-hidden="true"></i>只做空間分群（M0）</span></div>
+      <div class="chart__plot">
+        <svg class="chart__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <line class="g" x1="0" x2="1000" y1="90.9" y2="90.9"/>
+          <line class="g" x1="0" x2="1000" y1="318.2" y2="318.2"/>
+          <line class="g" x1="0" x2="1000" y1="545.5" y2="545.5"/>
+          <line class="g" x1="0" x2="1000" y1="772.7" y2="772.7"/>
+          <line class="g g0" x1="0" x2="1000" y1="1000" y2="1000"/>
+          <polyline class="s0" points="87,520 260.9,618.2 434.8,737.3 956.5,896.4"/>
+          <polyline class="s1" points="87,424.5 260.9,200 434.8,162.7 956.5,148.2"/>
+        </svg>
+        <span class="ty" style="top:9.09%" aria-hidden="true">1.00</span>
+        <span class="ty" style="top:31.82%" aria-hidden="true">0.75</span>
+        <span class="ty" style="top:54.55%" aria-hidden="true">0.50</span>
+        <span class="ty" style="top:77.27%" aria-hidden="true">0.25</span>
+        <span class="ty" style="top:100%" aria-hidden="true">0</span>
+        <span class="tx" style="left:8.7%" aria-hidden="true">20</span>
+        <span class="tx" style="left:26.09%" aria-hidden="true">40</span>
+        <span class="tx" style="left:43.48%" aria-hidden="true">60</span>
+        <span class="tx" style="left:95.65%" aria-hidden="true">120</span>
+        <span class="pt main" style="left:8.7%;top:42.45%" aria-hidden="true"></span>
+        <span class="pt main" style="left:26.09%;top:20%" aria-hidden="true"></span>
+        <span class="pt main" style="left:43.48%;top:16.27%" aria-hidden="true"></span>
+        <span class="pt main" style="left:95.65%;top:14.82%" aria-hidden="true"></span>
+        <span class="pt" style="left:8.7%;top:52%" aria-hidden="true"></span>
+        <span class="pt" style="left:26.09%;top:61.82%" aria-hidden="true"></span>
+        <span class="pt" style="left:43.48%;top:73.73%" aria-hidden="true"></span>
+        <span class="pt" style="left:95.65%;top:89.64%" aria-hidden="true"></span>
+        <span class="v" style="left:8.7%;top:42.45%" aria-hidden="true">0.63</span>
+        <span class="v" style="left:26.09%;top:20%" aria-hidden="true">0.88</span>
+        <span class="v" style="left:43.48%;top:16.27%" aria-hidden="true">0.92</span>
+        <span class="v end" style="left:95.65%;top:14.82%" aria-hidden="true">0.94</span>
+        <span class="v below" style="left:8.7%;top:52%" aria-hidden="true">0.53</span>
+        <span class="v below" style="left:26.09%;top:61.82%" aria-hidden="true">0.42</span>
+        <span class="v below" style="left:43.48%;top:73.73%" aria-hidden="true">0.29</span>
+        <span class="v below end" style="left:95.65%;top:89.64%" aria-hidden="true">0.11</span>
+      </div>
+      <p class="chart__x" aria-hidden="true">累積騎乘趟數</p>
+      <table class="visually-hidden">
+        <caption>坑洞地圖 F1 與累積騎乘趟數（模擬）</caption>
+        <thead><tr><th scope="col">累積趟數</th><th scope="col">只做空間分群</th><th scope="col">本研究流程</th></tr></thead>
+        <tbody><tr><td>20</td><td>0.53</td><td>0.63</td></tr><tr><td>40</td><td>0.42</td><td>0.88</td></tr><tr><td>60</td><td>0.29</td><td>0.92</td></tr><tr><td>120</td><td>0.11</td><td>0.94</td></tr></tbody>
+      </table>
+      <figcaption>模擬：坑洞地圖 F1 與累積騎乘趟數，6 個測試世界（報告表 4-5，與上表的 12 個測試世界不同）。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="dogs" aria-labelledby="dogs-h">
+  <div class="container">
+    <div class="head head--rule head--split">
+      <h2 id="dogs-h">流浪犬熱點：<wbr>以經過次數為分母</h2>
+      <p class="lead">狗不是每次經過都在場，不能沿用坑洞的命中率門檻。改問：這一格看到狗的比例，是否明顯高於全場平均。</p>
+    </div>
+    <ol class="route" aria-label="流浪犬熱點的判定流程">
+      <li class="stop">
+        <span class="stop__mark" aria-hidden="true"></span>
+        <h3>排除低信心偵測</h3>
+        <p class="stop__kit">信心值低於 0.55 不計</p>
+        <p>先剔除信心值低的狗偵測，壓低背景誤判率。</p>
+        <p class="stop__out">可信的狗偵測</p>
+      </li>
+      <li class="stop">
+        <span class="stop__mark" aria-hidden="true"></span>
+        <h3>切成網格</h3>
+        <p class="stop__kit">每格 50 公尺</p>
+        <p>每一格記下 n＝經過這格的趟數，k＝有偵測到狗的趟數。</p>
+        <p class="stop__out">每格的 k 與 n</p>
+      </li>
+      <li class="stop">
+        <span class="stop__mark" aria-hidden="true"></span>
+        <h3>背景機率</h3>
+        <p class="stop__kit">全場合計</p>
+        <p>p₀＝Σk ÷ Σn，代表沒有熱點時，經過一格看到狗的比例。</p>
+        <p class="stop__out">背景機率 p₀</p>
+      </li>
+      <li class="stop">
+        <span class="stop__mark" aria-hidden="true"></span>
+        <h3>二項檢定</h3>
+        <p class="stop__kit">α＝0.01，依網格數做 Bonferroni 校正</p>
+        <p>若 P(X ≥ k｜n, p₀) 小於門檻，這一格判定為熱點。分母是經過次數，常騎的路段不會因為經過多就被誤判。</p>
+      </li>
+    </ol>
+    <div class="proof">
+      <p class="proof__fig num">60</p>
+      <p>次經過同一路段，在場率 50% 的熱點才有 0.89 的機率被檢出（解析計算：每張影格誤判 0.006 次、50 m 路段）。流浪犬地圖因此是需要長期累積的功能。</p>
+    </div>
+    <div class="sheet dogs-sheet">
+      <div class="sheet__head"><h3>熱點判定方法比較（F1）</h3><span>6 個世界，各 6 個熱點，模擬</span></div>
+      <figure class="chart chart--in">
+        <div class="legend"><span><i class="main" aria-hidden="true"></i>D3 部署版本</span><span><i aria-hidden="true"></i>D1 經過次數＋二項檢定</span><span><i class="dash" aria-hidden="true"></i>D0 只看偵測趟數</span></div>
+        <div class="chart__plot">
+          <svg class="chart__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <line class="g" x1="0" x2="1000" y1="90.9" y2="90.9"/>
+            <line class="g" x1="0" x2="1000" y1="318.2" y2="318.2"/>
+            <line class="g" x1="0" x2="1000" y1="545.5" y2="545.5"/>
+            <line class="g" x1="0" x2="1000" y1="772.7" y2="772.7"/>
+            <line class="g g0" x1="0" x2="1000" y1="1000" y2="1000"/>
+            <polyline class="s2" points="238.1,927.3 476.2,963.6 952.4,1000.0"/>
+            <polyline class="s0" points="238.1,1000.0 476.2,727.3 952.4,372.8"/>
+            <polyline class="s1" points="238.1,663.7 476.2,318.2 952.4,163.7"/>
+          </svg>
+          <span class="ty" style="top:9.1%" aria-hidden="true">1.00</span>
+          <span class="ty" style="top:31.82%" aria-hidden="true">0.75</span>
+          <span class="ty" style="top:54.55%" aria-hidden="true">0.50</span>
+          <span class="ty" style="top:77.28%" aria-hidden="true">0.25</span>
+          <span class="ty" style="top:100.0%" aria-hidden="true">0</span>
+          <span class="tx" style="left:23.81%" aria-hidden="true">100</span>
+          <span class="tx" style="left:47.62%" aria-hidden="true">200</span>
+          <span class="tx" style="left:95.24%" aria-hidden="true">400</span>
+          <span class="pt" style="left:23.81%;top:92.73%" aria-hidden="true"></span>
+          <span class="pt" style="left:47.62%;top:96.36%" aria-hidden="true"></span>
+          <span class="pt" style="left:95.24%;top:100.0%" aria-hidden="true"></span>
+          <span class="pt" style="left:23.81%;top:100.0%" aria-hidden="true"></span>
+          <span class="pt" style="left:47.62%;top:72.73%" aria-hidden="true"></span>
+          <span class="pt" style="left:95.24%;top:37.28%" aria-hidden="true"></span>
+          <span class="pt main" style="left:23.81%;top:66.37%" aria-hidden="true"></span>
+          <span class="pt main" style="left:47.62%;top:31.82%" aria-hidden="true"></span>
+          <span class="pt main" style="left:95.24%;top:16.37%" aria-hidden="true"></span>
+          <span class="v key below" style="left:23.81%;top:66.37%" aria-hidden="true">0.37</span>
+          <span class="v key" style="left:47.62%;top:31.82%" aria-hidden="true">0.75</span>
+          <span class="v key" style="left:95.24%;top:16.37%" aria-hidden="true">0.92</span>
+          <span class="v below right" style="left:95.24%;top:37.28%" aria-hidden="true">0.69</span>
+          <span class="v below right" style="left:95.24%;top:100.0%" aria-hidden="true">0.00</span>
+        </div>
+        <p class="chart__x" aria-hidden="true">累積騎乘趟數</p>
+      </figure>
+      <details class="data">
+        <summary>看完整數據表（含 D0′、D2）</summary>
+        <table class="rt">
+          <thead><tr><th scope="col">方法</th><th scope="col" class="num">100 趟</th><th scope="col" class="num">200 趟</th><th scope="col" class="num">400 趟</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">D0 只看偵測趟數<small>至少 3 趟就標記</small></th><td class="num was">0.08</td><td class="num was">0.04</td><td class="num was">0.00</td></tr>
+            <tr><th scope="row">D0′ 只看偵測趟數<small>至少 5 趟就標記</small></th><td class="num was">0.16</td><td class="num was">0.09</td><td class="num was">0.02</td></tr>
+            <tr><th scope="row">D1 經過次數標準化＋二項檢定</th><td class="num">0.00</td><td class="num">0.30</td><td class="num">0.69</td></tr>
+            <tr><th scope="row">D2 ＋信心值門檻 0.45</th><td class="num">0.19</td><td class="num">0.59</td><td class="num">0.87</td></tr>
+            <tr class="is-key"><th scope="row">D3 ＋信心值門檻 0.55<small>部署版本</small></th><td class="num">0.37</td><td class="num">0.75</td><td class="num now">0.92</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <p class="sheet__foot">在場率 30～70%。只看偵測趟數時，資料越多，隨機誤判讓幾乎每一格都超過門檻，400 趟時 F1 降為 0。D1 在 100 趟時一個熱點都不標，資料不足時寧可不標是刻意的保守設計。400 趟的 precision 1.00 是在只標出約 3～5 個熱點時得到。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="firmware" aria-labelledby="firmware-h">
+  <div class="container">
+    <div class="head head--hair head--split">
+      <h2 id="firmware-h">急煞與碰撞：<wbr>改了九個版本</h2>
+      <p class="lead">18 種騎乘情境，測試資料每種 300 段、不參與調參；每一版只比上一版多一項修改。</p>
+    </div>
+    <figure class="chart chart--in fw-chart">
+      <div class="legend"><span><i class="main" aria-hidden="true"></i>急煞召回率</span><span><i class="ink" aria-hidden="true"></i>碰撞召回率</span></div>
+      <div class="chart__plot">
+        <svg class="chart__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <line class="g" x1="0" x2="1000" y1="90.9" y2="90.9"/>
+          <line class="g" x1="0" x2="1000" y1="318.2" y2="318.2"/>
+          <line class="g" x1="0" x2="1000" y1="545.5" y2="545.5"/>
+          <line class="g" x1="0" x2="1000" y1="772.7" y2="772.7"/>
+          <line class="g g0" x1="0" x2="1000" y1="1000" y2="1000"/>
+          <polyline class="s3" points="50,943.6 150,645.5 250,645.5 350,645.5 450,785.5 550,586.4 650,352.8 750,295.5 850,295.5 950,173.7"/>
+          <polyline class="s1" points="50,965.5 150,947.3 250,195.5 350,104.6 450,104.6 550,101.9 650,161.9 750,161.9 850,161.9 950,138.3"/>
+        </svg>
+        <span class="ty" style="top:9.1%" aria-hidden="true">100%</span>
+        <span class="ty" style="top:31.82%" aria-hidden="true">75%</span>
+        <span class="ty" style="top:54.55%" aria-hidden="true">50%</span>
+        <span class="ty" style="top:77.28%" aria-hidden="true">25%</span>
+        <span class="ty" style="top:100.0%" aria-hidden="true">0</span>
+        <span class="tx" style="left:5%" aria-hidden="true">V0</span>
+        <span class="tx" style="left:15%" aria-hidden="true">V1</span>
+        <span class="tx" style="left:25%" aria-hidden="true">V2</span>
+        <span class="tx" style="left:35%" aria-hidden="true">V3</span>
+        <span class="tx" style="left:45%" aria-hidden="true">V4</span>
+        <span class="tx" style="left:55%" aria-hidden="true">V5</span>
+        <span class="tx" style="left:65%" aria-hidden="true">V6</span>
+        <span class="tx" style="left:75%" aria-hidden="true">V7</span>
+        <span class="tx" style="left:85%" aria-hidden="true">V8</span>
+        <span class="tx" style="left:95%" aria-hidden="true">V9</span>
+        <span class="pt ink" style="left:5%;top:94.36%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:15%;top:64.55%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:25%;top:64.55%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:35%;top:64.55%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:45%;top:78.55%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:55%;top:58.64%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:65%;top:35.28%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:75%;top:29.55%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:85%;top:29.55%" aria-hidden="true"></span>
+        <span class="pt ink" style="left:95%;top:17.37%" aria-hidden="true"></span>
+        <span class="pt main" style="left:5%;top:96.55%" aria-hidden="true"></span>
+        <span class="pt main" style="left:15%;top:94.73%" aria-hidden="true"></span>
+        <span class="pt main" style="left:25%;top:19.55%" aria-hidden="true"></span>
+        <span class="pt main" style="left:35%;top:10.46%" aria-hidden="true"></span>
+        <span class="pt main" style="left:45%;top:10.46%" aria-hidden="true"></span>
+        <span class="pt main" style="left:55%;top:10.19%" aria-hidden="true"></span>
+        <span class="pt main" style="left:65%;top:16.19%" aria-hidden="true"></span>
+        <span class="pt main" style="left:75%;top:16.19%" aria-hidden="true"></span>
+        <span class="pt main" style="left:85%;top:16.19%" aria-hidden="true"></span>
+        <span class="pt main" style="left:95%;top:13.83%" aria-hidden="true"></span>
+        <span class="v key" style="left:95%;top:13.83%" aria-hidden="true">94.8%</span>
+        <span class="v ink below right" style="left:95%;top:17.37%" aria-hidden="true">90.9%</span>
+        <span class="v ink left" style="left:15%;top:64.55%" aria-hidden="true">39.0%</span>
+        <span class="v key left" style="left:25%;top:19.55%" aria-hidden="true">88.5%</span>
+        <span class="v ink" style="left:65%;top:35.28%" aria-hidden="true">71.2%</span>
+      </div>
+      <p class="chart__x" aria-hidden="true">韌體版本</p>
+      <figcaption>急煞與碰撞召回率逐版變化，測試集，模擬。逐版修改與誤判率見下表。</figcaption>
+    </figure>
+    <div class="fw-grid">
+      <div class="sheet fw-sheet">
+        <div class="sheet__head"><h3>急煞與碰撞偵測逐版結果</h3><span>測試集，模擬</span></div>
+        <table class="ld ld--fw">
+          <thead>
+            <tr><th scope="col" rowspan="2">版本</th><th scope="col" rowspan="2">這一版的修改</th><th scope="colgroup" colspan="2" class="grp">急煞</th><th scope="colgroup" colspan="2" class="grp">碰撞</th></tr>
+            <tr><th scope="col" class="num">召回</th><th scope="col" class="num">誤判</th><th scope="col" class="num">召回</th><th scope="col" class="num">誤判</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">V0</th><td class="step">原韌體</td><td class="num rc" data-label="急煞召回">3.8%</td><td class="num" data-label="急煞誤判">5.5%</td><td class="num rc" data-label="碰撞召回">6.2%</td><td class="num" data-label="碰撞誤判">0.0%</td></tr>
+            <tr><th scope="row">V1</th><td class="step">IMU 量程改為 ±8 g</td><td class="num rc" data-label="急煞召回">5.8%</td><td class="num" data-label="急煞誤判">8.4%</td><td class="num rc" data-label="碰撞召回">39.0%</td><td class="num" data-label="碰撞誤判">9.4%</td></tr>
+            <tr><th scope="row">V2</th><td class="step">急煞改看前進軸減速度</td><td class="num rc" data-label="急煞召回">88.5%</td><td class="num" data-label="急煞誤判">21.2%</td><td class="num rc" data-label="碰撞召回">39.0%</td><td class="num" data-label="碰撞誤判">9.4%</td></tr>
+            <tr><th scope="row">V3</th><td class="step">＋安裝偏差估計與遲滯</td><td class="num rc" data-label="急煞召回">98.5%</td><td class="num" data-label="急煞誤判">11.3%</td><td class="num rc" data-label="碰撞召回">39.0%</td><td class="num" data-label="碰撞誤判">9.4%</td></tr>
+            <tr><th scope="row">V4</th><td class="step">碰撞改為衝擊＋傾倒確認</td><td class="num rc" data-label="急煞召回">98.5%</td><td class="num" data-label="急煞誤判">12.1%</td><td class="num rc" data-label="碰撞召回">23.6%</td><td class="num" data-label="碰撞誤判">2.1%</td></tr>
+            <tr><th scope="row">V5</th><td class="step">IMU 改成 100 Hz 獨立任務</td><td class="num rc" data-label="急煞召回">98.8%</td><td class="num" data-label="急煞誤判">8.5%</td><td class="num rc" data-label="碰撞召回">45.5%</td><td class="num" data-label="碰撞誤判">6.4%</td></tr>
+            <tr><th scope="row">V6</th><td class="step">套用第一階段的參數<small>停好的車被碰倒，100% 誤判為碰撞</small></td><td class="num rc" data-label="急煞召回">92.2%</td><td class="num" data-label="急煞誤判">2.2%</td><td class="num rc" data-label="碰撞召回">71.2%</td><td class="num" data-label="碰撞誤判">7.4%</td></tr>
+            <tr><th scope="row">V7</th><td class="step">＋停車倒車過濾、快速倒地</td><td class="num rc" data-label="急煞召回">92.2%</td><td class="num" data-label="急煞誤判">2.0%</td><td class="num rc" data-label="碰撞召回">77.5%</td><td class="num" data-label="碰撞誤判">1.0%</td></tr>
+            <tr><th scope="row">V8</th><td class="step">停車中不判急煞</td><td class="num rc" data-label="急煞召回">92.2%</td><td class="num" data-label="急煞誤判">1.7%</td><td class="num rc" data-label="碰撞召回">77.5%</td><td class="num" data-label="碰撞誤判">1.0%</td></tr>
+            <tr class="is-key"><th scope="row">V9</th><td class="step">以第二階段資料重新調參</td><td class="num rc" data-label="急煞召回">94.8%</td><td class="num" data-label="急煞誤判">2.4%</td><td class="num rc" data-label="碰撞召回">90.9%</td><td class="num" data-label="碰撞誤判">1.1%</td></tr>
+          </tbody>
+        </table>
+        <p class="sheet__foot">V0～V4 由主迴圈取樣，V5 起改為 100 Hz 獨立任務。V9 試了 387 組參數並加上物理限制；不加限制時碰撞召回可到 94.8%，但牽車抬車被判成碰撞的比例會升到 22%。</p>
+      </div>
+      <div class="fw-aside">
+        <div>
+          <h3>原韌體為什麼抓不到急煞</h3>
+          <p>它用含重力的合成加速度判斷：靜止時就有 1 g，自行車煞車的物理上限約 0.55～0.7 g，合成後最多約 1.22 g，到不了 2.5 g 的門檻。量程 ±2 g 又讓單軸撞擊最多只到 2.24 g，低於 3.0 g 的碰撞門檻。</p>
+        </div>
+        <div>
+          <h3>理想化模擬沒發現的問題</h3>
+          <p>V6 套用第一階段的參數後，停好的車被碰倒會 100% 被判成碰撞。V7 改為：撞擊當下車身已傾斜、而且是停車中，就視為停放的車倒下，這類誤判降到 10%。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--l" id="hardware" aria-labelledby="hardware-h">
+  <div class="container">
+    <div class="head">
+      <h2 id="hardware-h">尾燈裡裝了什麼</h2>
+    </div>
+    <div class="hw-grid">
+      <div class="hw-wrap">
+        <table class="hw">
+          <thead><tr><th scope="col">模組</th><th scope="col">型號</th><th scope="col">用途與規格</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">主控板</th><td>GOOUUU ESP32-S3-CAM（N16R8）</td><td>運算、WiFi 與 BLE、相機與 SD 卡控制</td></tr>
+            <tr><th scope="row">鏡頭</th><td>OV2640，120° 廣角</td><td>車後影像，XGA 1024×768</td></tr>
+            <tr><th scope="row">慣性測量單元</th><td>MPU6050</td><td>急煞、碰撞與傾角；量程 ±8 g，100 Hz</td></tr>
+            <tr><th scope="row">GPS</th><td>NEO-6M</td><td>座標、速度、航向；2.5 m CEP，1 Hz</td></tr>
+            <tr><th scope="row">方向燈</th><td>IRLZ44N MOSFET ×2</td><td>左右各一片圓形紅光 LED 燈板，搖桿切換</td></tr>
+            <tr><th scope="row">儲存</th><td>microSD</td><td>行車紀錄影像與 log.csv</td></tr>
+            <tr><th scope="row">電源</th><td>18650 ×4（2S2P）＋LM2596</td><td>降壓至 5 V，電池可自行更換</td></tr>
+            <tr><th scope="row">外殼</th><td>3D 列印，含快拆座</td><td>兩片半圓夾具鎖在座管，鏡頭朝向車後</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hw-aside">
+        <div>
+          <h3>搭配手機 App</h3>
+          <p>以 Flutter 開發：即時儀表板、鏡頭串流、騎乘回放，可匯出 MP4 與座標 CSV；並在背景接收倒車的 BLE 廣播，轉送到伺服器。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="next" aria-labelledby="next-h">
+  <div class="container">
+    <div class="head head--hair head--split">
+      <h2 id="next-h">還沒在路上驗證的部分</h2>
+      <p class="lead">地圖與韌體的結論來自模擬，假設參數仍要用實車資料校正。</p>
+    </div>
+    <div class="lists">
+      <div>
+        <h3>限制</h3>
+        <ul class="rows">
+          <li>模型以公開資料集訓練，還沒用本裝置在花蓮實拍的影像微調；人孔蓋等仍會留下 2～3 處誤標。</li>
+          <li>修改後的韌體只在電腦上編譯、執行邏輯模組，尚未燒錄到 ESP32-S3 上車驗證。</li>
+          <li>自然騎乘研究中的實際急煞較溫和，急煞偵測率可能被高估。</li>
+          <li>沒有倒地的側面擦撞，衝擊大小和壓過坑洞相近，單一 IMU 難以區分。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>下一步</h3>
+        <ul class="rows">
+          <li>實機燒錄，錄下日常煞車、急煞、壓坑洞與牽車放倒的 IMU 資料，校正門檻</li>
+          <li>實測每張影格的誤判率、影像大小、相機高度與俯角，代回模擬更新結論</li>
+          <li>以實拍影像加上人孔蓋、路面補丁等困難負樣本微調模型</li>
+          <li>通過倫理審查後，招募 30～50 名騎士在花蓮市區與偏鄉夜間試騎</li>
+          <li>公私協力：企業 ESG 認購、與學校合作試辦點，並把坑洞資料提供給道路養護單位</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p class="wordmark">SafeWay</p>
+    <div class="foot__body">
+      <p>《結合影像辨識與 GPS 之智慧自行車尾燈系統：花蓮道路坑洞與流浪狗分布分析》，國立東華大學洄瀾學院縱谷跨域書院學士學位學程畢業專題。研究生劉立詳，指導教授張蘭石教授，中華民國 115 年 11 月。</p>
+      <p class="foot__note">地圖與韌體數據為模擬實驗結果；辨識模型數據為驗證集實測；首頁產品圖為 AI 生成示意圖。</p>
+      <p><a href="#top">回到頁首</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
